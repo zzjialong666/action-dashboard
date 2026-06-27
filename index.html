@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173b32">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="行动志">
+  <meta name="description" content="摄影创作者的个人行动力仪表盘">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>行动志｜个人行动力仪表盘</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <a class="brand" href="#" data-go="today" aria-label="行动志首页"><span>行</span><b>行动志<small>ACTION FIELD NOTES</small></b></a>
+      <div class="header-date"><span id="headerWeekday"></span><strong id="headerDate"></strong></div>
+    </header>
+
+    <main class="app-main">
+      <!-- 今日 -->
+      <section class="app-page active" data-page="today" aria-labelledby="todayTitle">
+        <div class="hero">
+          <p class="eyebrow">EVENING REVIEW · <span id="dayNumber"></span></p>
+          <h1 id="todayTitle">把今天收好，<br><em>明天再继续。</em></h1>
+          <div class="hero-bottom">
+            <p>行动不是等动力出现，<br>而是先留下一点真实的证据。</p>
+            <div class="progress-ring" id="todayRing"><strong id="todayRate">0%</strong><small>DONE</small></div>
+          </div>
+        </div>
+
+        <div class="section-label"><span>01</span><h2>今日概览</h2><small>TODAY</small></div>
+        <div class="overview-cards">
+          <article class="stat-card"><span>今日情绪</span><strong id="todayMood">未记录</strong></article>
+          <article class="stat-card"><span>本月预计可存</span><strong id="todaySaving">未设置</strong></article>
+          <article class="stat-card full"><span>今日一句话</span><p id="todayNote">今天还没有留下记录。</p></article>
+        </div>
+
+        <article class="card core-card">
+          <div class="card-head"><div><span>CORE TASKS</span><h3>今日核心任务</h3></div><button class="link-button" data-go="tasks">全部任务 →</button></div>
+          <div id="coreTasks" class="mini-list"></div>
+        </article>
+
+        <article class="card mood-card">
+          <div class="card-head"><div><span>MOOD LOG</span><h3>今晚感觉如何？</h3></div></div>
+          <form id="moodForm">
+            <div class="mood-picker" id="moodPicker"></div>
+            <label>一句真实感受<textarea id="moodNote" rows="3" maxlength="240" placeholder="不必积极，只需要诚实。"></textarea></label>
+            <button class="primary wide-button" type="submit">保存今日感受</button>
+          </form>
+        </article>
+
+        <article class="saving-reminder">
+          <span>今日存钱提醒</span>
+          <p id="savingReminder">先设置本月收入和存钱目标，让每一笔消费更清楚。</p>
+          <button class="link-button" data-go="money">查看存钱计划 →</button>
+        </article>
+      </section>
+
+      <!-- 任务 -->
+      <section class="app-page" data-page="tasks" aria-labelledby="tasksTitle">
+        <div class="page-title"><p>DAILY ACTION</p><h1 id="tasksTitle">今日任务</h1><span id="taskSummary">0 / 0 完成</span></div>
+        <div class="slim-progress"><i id="taskProgress"></i></div>
+
+        <details class="composer" id="taskComposer">
+          <summary><span>＋</span> 新增任务</summary>
+          <form id="taskForm" class="form-grid">
+            <label class="full">任务内容 *<input id="taskTitle" maxlength="80" placeholder="下一步要做什么？"></label>
+            <label>任务分类<select id="taskType"><option>工作</option><option>摄影</option><option>AI创作</option><option>CPA学习</option><option>运动</option><option>生活</option></select></label>
+            <label>优先级<select id="taskPriority"><option>高</option><option selected>中</option><option>低</option></select></label>
+            <button class="primary full" type="submit">添加任务</button>
+          </form>
+        </details>
+        <div class="filter-tabs" id="taskFilters"></div>
+        <div class="task-list" id="taskList"></div>
+        <p class="empty" id="taskEmpty">今天没有这个分类的任务。</p>
+      </section>
+
+      <!-- 摄影灵感 -->
+      <section class="app-page" data-page="inspiration" aria-labelledby="photoTitleHeading">
+        <div class="page-title"><p>PHOTO NOTES</p><h1 id="photoTitleHeading">摄影灵感</h1><span id="photoCount"></span></div>
+        <div class="search-box"><span>⌕</span><input id="photoSearch" type="search" placeholder="搜索标题、地点或关键词"><button id="photoClear" type="button">清除</button></div>
+        <details class="composer" id="photoComposer">
+          <summary><span>＋</span> 记录新灵感</summary>
+          <form id="photoForm" class="form-grid">
+            <label class="full">标题 *<input id="photoTitle" maxlength="60" placeholder="例如：雨后的公交站"></label>
+            <label>地点<input id="photoLocation" maxlength="50" placeholder="城市 / 街道"></label>
+            <label>时间<input id="photoTime" maxlength="30" placeholder="蓝调时刻"></label>
+            <label>天气<input id="photoWeather" maxlength="30" placeholder="阴天 / 小雨"></label>
+            <label class="full">画面描述 *<textarea id="photoDescription" rows="4" maxlength="400" placeholder="光从哪里来？人物在做什么？"></textarea></label>
+            <label>情绪关键词<input id="photoMoodKeywords" maxlength="80" placeholder="孤独, 松弛"></label>
+            <label>光线关键词<input id="photoLightKeywords" maxlength="80" placeholder="侧逆光, 霓虹"></label>
+            <label class="full">色彩关键词<input id="photoColorKeywords" maxlength="80" placeholder="低饱和, 墨绿"></label>
+            <button class="primary full" type="submit">收进灵感库</button>
+          </form>
+        </details>
+        <div class="idea-list" id="photoList"></div>
+        <p class="empty" id="photoEmpty">还没有摄影灵感。多看一眼光落下的地方。</p>
+      </section>
+
+      <!-- AI 创作 -->
+      <section class="app-page" data-page="ai" aria-labelledby="aiTitleHeading">
+        <div class="page-title"><p>AI VIDEO LAB</p><h1 id="aiTitleHeading">AI 创作</h1><span id="videoCount"></span></div>
+        <div class="search-box"><span>⌕</span><input id="videoSearch" type="search" placeholder="搜索创意或提示词"><button id="videoClear" type="button">清除</button></div>
+        <details class="composer" id="videoComposer">
+          <summary><span>＋</span> 记录视频创意</summary>
+          <form id="videoForm" class="form-grid">
+            <label class="full">标题 *<input id="videoTitle" maxlength="60" placeholder="给创意起个名字"></label>
+            <label>主体人物<input id="videoSubject" maxlength="80" placeholder="穿深色风衣的年轻人"></label>
+            <label>场景地点<input id="videoLocation" maxlength="80" placeholder="凌晨的旧火车站"></label>
+            <label>时间天气<input id="videoWeather" maxlength="80" placeholder="冬日清晨，薄雾"></label>
+            <label>情绪氛围<input id="videoMood" maxlength="80" placeholder="克制、疏离、安静"></label>
+            <label>镜头语言<input id="videoCamera" maxlength="100" placeholder="手持跟拍，缓慢推镜"></label>
+            <label>色彩风格<input id="videoColor" maxlength="80" placeholder="低饱和冷绿色"></label>
+            <label class="full">参考导演<input id="videoDirector" maxlength="80" placeholder="是枝裕和"></label>
+            <label class="full">最终提示词<textarea id="videoPrompt" rows="5" maxlength="800" placeholder="填写上方内容后自动生成，也可以手动修改。"></textarea></label>
+            <button class="secondary" id="generatePrompt" type="button">重新生成</button>
+            <button class="primary" type="submit">保存创意</button>
+          </form>
+        </details>
+        <div class="idea-list" id="videoList"></div>
+        <p class="empty" id="videoEmpty">先从一个人物和一个地点开始。</p>
+      </section>
+
+      <!-- 存钱 -->
+      <section class="app-page" data-page="money" aria-labelledby="moneyTitle">
+        <div class="page-title"><p>MONEY PLAN</p><h1 id="moneyTitle">本月存钱</h1><span id="monthLabel"></span></div>
+        <div class="money-hero card">
+          <span>预计可以存下</span><strong id="estimatedSaving">¥0</strong>
+          <div class="saving-bar"><i id="savingBar"></i></div>
+          <p><span>目标 <b id="goalValue">¥0</b></span><span>还差 <b id="savingGap">¥0</b></span></p>
+        </div>
+        <details class="composer">
+          <summary><span>⌁</span> 设置本月计划</summary>
+          <form id="moneyPlanForm" class="form-grid">
+            <label>月收入（元）<input id="monthlyIncome" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+            <label>存钱目标（元）<input id="monthlyGoal" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+            <button class="primary full" type="submit">保存计划</button>
+          </form>
+        </details>
+        <details class="composer" id="expenseComposer">
+          <summary><span>－</span> 记录一笔消费</summary>
+          <form id="expenseForm" class="form-grid">
+            <label>日期<input id="expenseDate" type="date"></label>
+            <label>金额（元）*<input id="expenseAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+            <label>类型<select id="expenseType"><option>餐饮</option><option>交通</option><option>购物</option><option>娱乐</option><option>学习</option><option>摄影/创作</option><option>住房</option><option>其他</option></select></label>
+            <label>备注<input id="expenseNote" maxlength="100" placeholder="花在了哪里？"></label>
+            <button class="primary full" type="submit">记录消费</button>
+          </form>
+        </details>
+        <div class="list-head"><h3>本月消费</h3><strong id="spentTotal">¥0</strong></div>
+        <div class="expense-list" id="expenseList"></div>
+        <p class="empty" id="expenseEmpty">本月还没有消费记录。</p>
+      </section>
+
+      <!-- 我的 -->
+      <section class="app-page" data-page="profile" aria-labelledby="profileTitle">
+        <div class="profile-head">
+          <div class="avatar">行</div>
+          <div><p>MY FIELD NOTES</p><h1 id="profileTitle">我的行动志</h1><span>本地、私密、属于你</span></div>
+        </div>
+        <div class="section-label"><span>06</span><h2>月度复盘</h2><small id="reviewMonth"></small></div>
+        <div class="review-grid">
+          <article><strong id="reviewTasks">0</strong><span>完成任务</span></article>
+          <article><strong id="reviewPhotos">0</strong><span>摄影灵感</span></article>
+          <article><strong id="reviewVideos">0</strong><span>AI 创意</span></article>
+          <article><strong id="reviewSpent">¥0</strong><span>消费总额</span></article>
+        </div>
+        <article class="card">
+          <div class="card-head"><div><span>MONTHLY NOTE</span><h3>写给这个月的自己</h3></div></div>
+          <form id="reviewForm">
+            <textarea id="monthlyReview" rows="7" maxlength="1500" placeholder="做成了什么？什么在消耗你？下个月想守住哪件事？"></textarea>
+            <button class="primary wide-button" type="submit">保存月度总结</button>
+          </form>
+        </article>
+        <article class="card settings-card">
+          <div class="card-head"><div><span>DATA & APP</span><h3>数据与应用</h3></div></div>
+          <button class="setting-row" id="installBtn" type="button" hidden><span>添加到桌面<small>像 App 一样打开</small></span><b>＋</b></button>
+          <button class="setting-row" id="exportBtn" type="button"><span>导出全部数据<small>保存为 JSON 备份</small></span><b>↓</b></button>
+          <button class="setting-row" id="importBtn" type="button"><span>导入备份数据<small>从 JSON 文件恢复</small></span><b>↑</b></button>
+          <input id="importFile" type="file" accept=".json,application/json" hidden>
+          <button class="setting-row danger-row" id="clearDataBtn" type="button"><span>清空全部数据<small>此操作无法撤销</small></span><b>×</b></button>
+        </article>
+        <p class="privacy-note">LOCAL &amp; PRIVATE · 数据只保存在这台设备的浏览器中</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button class="active" data-go="today"><span>⌂</span><b>今日</b></button>
+      <button data-go="tasks"><span>✓</span><b>任务</b></button>
+      <button data-go="inspiration"><span>◎</span><b>灵感</b></button>
+      <button data-go="ai"><span>▷</span><b>AI创作</b></button>
+      <button data-go="money"><span>¥</span><b>存钱</b></button>
+      <button data-go="profile"><span>●</span><b>我的</b></button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

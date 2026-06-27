@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "行动志｜个人行动力仪表盘",
+  "short_name": "行动志",
+  "description": "专业、克制的个人行动与创作管理工具",
+  "lang": "zh-CN",
+  "start_url": "./index.html#today",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#f7f7f8",
+  "theme_color": "#f7f7f8",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "今日", "short_name": "今日", "url": "./index.html#today", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] },
+    { "name": "新增任务", "short_name": "任务", "url": "./index.html#tasks", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] },
+    { "name": "记录灵感", "short_name": "灵感", "url": "./index.html#inspiration", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
+  ]
+}

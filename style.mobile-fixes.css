@@ -1,0 +1,131 @@
+@import url("./style.base.css");
+
+/*
+ * 移动端加固层
+ * 保留主视觉，只处理安全区、触控尺寸、文本溢出和滚动稳定性。
+ */
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+.app-shell {
+  width: 100%;
+  min-width: 0;
+}
+
+.app-main,
+.app-page,
+.task-item > div,
+.expense-item > div,
+.idea-card,
+.stat-card,
+.card {
+  min-width: 0;
+}
+
+.task-name,
+.idea-card h3,
+.idea-card p,
+.expense-item h4,
+.expense-item p,
+.stat-card p,
+.saving-reminder p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 次级操作也保持至少 44px 的可点击高度。 */
+.link-button,
+.filter-tab,
+.search-box button,
+.copy-button {
+  min-height: 44px;
+}
+
+.bottom-nav button {
+  min-height: 52px;
+  touch-action: manipulation;
+}
+
+button,
+summary,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+/* 键盘弹出或地址栏收起时，页面仍可完整上下滚动。 */
+.app-main {
+  min-height: calc(100dvh - 64px);
+  overflow: visible;
+}
+
+.app-page.active {
+  min-height: calc(100dvh - 64px - var(--nav-height));
+}
+
+/* iPhone 横屏刘海和圆角屏安全区。 */
+@media (max-width: 759px) {
+  .app-header {
+    padding-right: max(18px, env(safe-area-inset-right));
+    padding-left: max(18px, env(safe-area-inset-left));
+  }
+
+  .bottom-nav {
+    padding-right: max(4px, env(safe-area-inset-right));
+    padding-left: max(4px, env(safe-area-inset-left));
+  }
+}
+
+/* 320–370px 小屏避免任务卡片和金额列表挤压。 */
+@media (max-width: 370px) {
+  .task-item {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .task-item .type-tag {
+    display: none;
+  }
+
+  .expense-item {
+    grid-template-columns: 1fr auto;
+  }
+
+  .expense-item .delete-button {
+    grid-column: 1 / -1;
+    justify-self: end;
+    margin-top: -8px;
+  }
+
+  .header-date span {
+    display: none;
+  }
+}
+
+/* 横屏手机压缩顶栏与底栏，但不改变触控高度。 */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --nav-height: 62px;
+  }
+
+  .app-header {
+    height: calc(56px + env(safe-area-inset-top));
+  }
+
+  .app-page {
+    padding-top: 20px;
+  }
+
+  .hero {
+    margin-top: -20px;
+    padding-top: 28px;
+  }
+}
