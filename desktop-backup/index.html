@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <title>行动志｜个人行动力仪表盘</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#overview"><span>行</span><b>行动志<small>ACTION FIELD NOTES</small></b></a>
+    <nav><a href="#tasks">任务</a><a href="#mood">情绪</a><a href="#photo">摄影</a><a href="#video">AI 创作</a><a href="#money">存钱</a><a href="#review">复盘</a></nav>
+    <div class="header-actions">
+      <button class="text-btn" id="exportBtn" type="button">导出</button>
+      <button class="text-btn" id="importBtn" type="button">导入</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero" id="overview">
+      <div>
+        <p class="kicker">EVENING REVIEW · <span id="dateText"></span></p>
+        <h1>把今天收好，<br><em>也给明天留一点力气。</em></h1>
+        <p class="lead">不追求突然变厉害，只记录真实行动过的证据。</p>
+      </div>
+      <div class="progress-ring" id="progressRing"><strong id="overviewRate">0%</strong><small>TODAY DONE</small></div>
+    </section>
+
+    <section class="overview-grid" aria-label="今日总览">
+      <article class="metric"><span>今日情绪</span><strong id="overviewMood">未记录</strong></article>
+      <article class="metric wide"><span>今日一句话</span><strong id="overviewNote">还没有写下今天的感受</strong></article>
+      <article class="metric"><span>本月存钱进度</span><strong id="overviewSaving">未设置</strong></article>
+      <article class="metric status-metric"><span>今日行动</span><div id="overviewActions"></div></article>
+    </section>
+
+    <section class="section" id="tasks">
+      <div class="section-head">
+        <div><span class="number">01</span><p>TODAY'S WORK</p><h2>今日任务清单</h2></div>
+        <div class="section-stat"><strong id="taskRate">0%</strong><span>今日完成率</span></div>
+      </div>
+      <form class="task-form panel" id="taskForm">
+        <label class="grow">任务内容<input id="taskTitle" maxlength="80" placeholder="下一步做什么？"></label>
+        <label>类型<select id="taskType"><option>工作</option><option>摄影</option><option>AI创作</option><option>CPA学习</option><option>运动</option><option>生活</option></select></label>
+        <label>优先级<select id="taskPriority"><option>高</option><option selected>中</option><option>低</option></select></label>
+        <button class="primary" type="submit">添加任务</button>
+      </form>
+      <div class="task-list" id="taskList"></div>
+      <p class="empty" id="taskEmpty">今天还没有任务，从一件小事开始。</p>
+    </section>
+
+    <section class="section two-columns" id="mood">
+      <div>
+        <div class="section-head compact"><div><span class="number">02</span><p>MOOD LOG</p><h2>情绪记录</h2></div></div>
+        <form class="panel stack" id="moodForm">
+          <fieldset><legend>今天的情绪</legend><div class="mood-picker" id="moodPicker"></div></fieldset>
+          <label>一句真实感受<textarea id="moodNote" rows="4" maxlength="240" placeholder="不必积极，只需要诚实。"></textarea></label>
+          <button class="primary" type="submit">保存今日情绪</button>
+        </form>
+      </div>
+      <div class="panel history-panel">
+        <div class="subhead"><h3>最近 7 天</h3><span>LAST 7 DAYS</span></div>
+        <div class="mood-history" id="moodHistory"></div>
+      </div>
+    </section>
+
+    <section class="section" id="photo">
+      <div class="section-head">
+        <div><span class="number">03</span><p>PHOTO NOTES</p><h2>摄影灵感库</h2></div>
+        <div class="search-box"><input id="photoSearch" type="search" placeholder="搜索标题、地点或关键词"><button id="photoClearSearch" type="button">清除</button></div>
+      </div>
+      <form class="panel library-form" id="photoForm">
+        <label>标题 *<input id="photoTitle" maxlength="60" placeholder="例如：雨后的公交站"></label>
+        <label>地点<input id="photoLocation" maxlength="50" placeholder="街道 / 城市"></label>
+        <label>时间<input id="photoTime" maxlength="30" placeholder="蓝调时刻 / 深夜"></label>
+        <label>天气<input id="photoWeather" maxlength="30" placeholder="小雨 / 阴天"></label>
+        <label class="span-2">画面描述 *<textarea id="photoDescription" rows="3" maxlength="400" placeholder="你想拍到怎样的画面？"></textarea></label>
+        <label>情绪关键词<input id="photoMoodKeywords" maxlength="80" placeholder="孤独, 松弛"></label>
+        <label>光线关键词<input id="photoLightKeywords" maxlength="80" placeholder="侧逆光, 霓虹"></label>
+        <label>色彩关键词<input id="photoColorKeywords" maxlength="80" placeholder="低饱和, 墨绿"></label>
+        <button class="primary align-end" type="submit">收进灵感库</button>
+      </form>
+      <div class="chip-row" id="photoFilters"></div>
+      <div class="card-grid" id="photoList"></div>
+      <p class="empty" id="photoEmpty">还没有摄影灵感。下次走在街上，多看一眼光落下的地方。</p>
+    </section>
+
+    <section class="section" id="video">
+      <div class="section-head">
+        <div><span class="number">04</span><p>AI VIDEO LAB</p><h2>AI 视频提示词库</h2></div>
+        <div class="search-box"><input id="videoSearch" type="search" placeholder="搜索创意或提示词"><button id="videoClearSearch" type="button">清除</button></div>
+      </div>
+      <form class="panel library-form" id="videoForm">
+        <label>标题 *<input id="videoTitle" maxlength="60" placeholder="给创意起一个名字"></label>
+        <label>主体人物<input id="videoSubject" maxlength="80" placeholder="穿深色风衣的年轻人"></label>
+        <label>场景地点<input id="videoLocation" maxlength="80" placeholder="凌晨的旧火车站"></label>
+        <label>时间天气<input id="videoWeather" maxlength="80" placeholder="冬日清晨，薄雾"></label>
+        <label>情绪氛围<input id="videoMood" maxlength="80" placeholder="克制、疏离、安静"></label>
+        <label>镜头语言<input id="videoCamera" maxlength="100" placeholder="手持跟拍，缓慢推镜"></label>
+        <label>色彩风格<input id="videoColor" maxlength="80" placeholder="低饱和冷绿色"></label>
+        <label>参考导演<input id="videoDirector" maxlength="80" placeholder="是枝裕和"></label>
+        <label class="span-all">最终提示词<textarea id="videoPrompt" rows="4" maxlength="800" placeholder="填写上方字段后自动生成，也可以手动修改。"></textarea></label>
+        <div class="form-actions span-all"><button class="secondary" id="generatePromptBtn" type="button">重新生成提示词</button><button class="primary" type="submit">保存视频创意</button></div>
+      </form>
+      <div class="card-grid" id="videoList"></div>
+      <p class="empty" id="videoEmpty">还没有 AI 视频创意。先从一个人物和一个地点开始。</p>
+    </section>
+
+    <section class="section" id="money">
+      <div class="section-head"><div><span class="number">05</span><p>MONEY PLAN</p><h2>存钱目标</h2></div><div class="month-label" id="currentMonthLabel"></div></div>
+      <div class="money-layout">
+        <form class="panel stack" id="moneySettingsForm">
+          <div class="subhead"><h3>本月计划</h3><span>MONTHLY PLAN</span></div>
+          <label>月收入（元）<input id="monthlyIncome" type="number" min="0" step="0.01" placeholder="0"></label>
+          <label>本月存钱目标（元）<input id="monthlyGoal" type="number" min="0" step="0.01" placeholder="0"></label>
+          <button class="primary" type="submit">保存计划</button>
+        </form>
+        <div class="panel money-summary">
+          <div><span>本月已消费</span><strong id="spentTotal">¥0</strong></div>
+          <div><span>预计可存</span><strong id="estimatedSaving">¥0</strong></div>
+          <div><span>距目标还差</span><strong id="savingGap">¥0</strong></div>
+          <div class="bar"><i id="savingProgressBar"></i></div>
+        </div>
+      </div>
+      <form class="panel expense-form" id="expenseForm">
+        <label>日期<input id="expenseDate" type="date"></label>
+        <label>金额 *<input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label>
+        <label>类型<select id="expenseType"><option>餐饮</option><option>交通</option><option>购物</option><option>娱乐</option><option>学习</option><option>摄影/创作</option><option>住房</option><option>其他</option></select></label>
+        <label class="grow">备注<input id="expenseNote" maxlength="100" placeholder="这笔钱花在了哪里？"></label>
+        <button class="primary" type="submit">记录消费</button>
+      </form>
+      <div class="table-wrap"><table><thead><tr><th>日期</th><th>类型</th><th>备注</th><th>金额</th><th></th></tr></thead><tbody id="expenseList"></tbody></table></div>
+      <p class="empty" id="expenseEmpty">本月还没有消费记录。</p>
+    </section>
+
+    <section class="section" id="review">
+      <div class="section-head"><div><span class="number">06</span><p>MONTHLY REVIEW</p><h2>月度复盘</h2></div></div>
+      <div class="review-stats">
+        <article><strong id="reviewTasks">0</strong><span>完成任务</span></article>
+        <article><strong id="reviewPhotos">0</strong><span>摄影灵感</span></article>
+        <article><strong id="reviewVideos">0</strong><span>AI 视频创意</span></article>
+        <article><strong id="reviewSpent">¥0</strong><span>消费总额</span></article>
+      </div>
+      <div class="review-layout">
+        <div class="panel"><div class="subhead"><h3>情绪分布</h3><span>MOOD MAP</span></div><div id="moodDistribution"></div></div>
+        <form class="panel stack" id="reviewForm">
+          <label>写给这个月的自己<textarea id="monthlyReview" rows="7" maxlength="1500" placeholder="这个月做成了什么？什么在消耗你？下个月最想守住哪件事？"></textarea></label>
+          <button class="primary" type="submit">保存月度总结</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>LOCAL &amp; PRIVATE · 所有数据仅保存在你的浏览器</span><span>行动志 / <span id="year"></span></span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
